@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="km"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anajak VPN · ទិញ VPN</title>
+<meta name="claude:search" content="A Khmer and English storefront for selling Anajak VPN plans, with an animated terminal demo. Visitors pick a plan, pay by KHQR and send the order on Telegram. VPN shop, VPN sales website.">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f8f8;--card:#fff;--ink:#0d2a30;--dim:#557278;--line:#d3e5e6;--main:#0b7f86;--gold:#a86b00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#071a1f;--card:#0f2b32;--ink:#eafafa;--dim:#9cc0c4;--line:#1d4750;--gold:#ffc85c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#071a1f;--card:#0f2b32;--ink:#eafafa;--dim:#9cc0c4;--line:#1d4750;--gold:#ffc85c}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Kantumruy Pro',sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;padding:10px 16px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--dim);text-decoration:none}
+main{max-width:720px;margin:auto;padding:20px 16px}
+h1{font-size:2rem;line-height:1.4;margin:.3em 0}h2{font-size:1.25rem;margin-top:32px}p{margin:.4em 0;color:var(--dim)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card,details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}details{margin-bottom:8px}
+.price{font-size:2rem;font-weight:700;color:var(--gold)}
+pre{background:#04100f;color:#7dffb2;border-radius:14px;padding:16px;min-height:190px;overflow-x:auto;font:13px/1.9 monospace}
+button,input{font:inherit;width:100%;border-radius:12px;padding:11px;margin-top:8px}
+button{border:0;background:var(--main);color:#fff;font-weight:700;cursor:pointer}
+nav button{width:auto;margin:0 0 0 auto;padding:4px 12px}
+input{border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);width:min(92vw,380px)}dialog::backdrop{background:#000a}
+#qr{aspect-ratio:1;border:2px dashed var(--line);border-radius:14px;display:grid;place-items:center;color:var(--dim);overflow:hidden}
+#qr img{width:100%;height:100%;object-fit:contain}
+.plain{background:none;color:var(--dim)}
+</style></head><body>
+<nav><b>🛡️ Anajak VPN</b><a href="#plans-h" data-en="Plans">គម្រោង</a><a href="#how" data-en="How">របៀប</a><a href="#faq" data-en="FAQ">សំណួរ</a><a href="#rules" data-en="Rules">ច្បាប់</a><button id="lang">EN</button></nav>
+<main>
+<h1 data-en="Connect with one tap">ភ្ជាប់ដោយចុចតែមួយ</h1>
+<p data-en="Pick a plan, pay by KHQR, get your server on Telegram.">ជ្រើសគម្រោង បង់តាម KHQR រួចទទួល server តាម Telegram។</p>
+<pre id="term" aria-label="Demo"></pre>
+<h2 id="plans-h" data-en="Plans">គម្រោងតម្លៃ</h2>
+<div class="grid" id="plans"></div>
+<h2 id="how" data-en="How to buy">របៀបទិញ</h2>
+<div class="grid">
+<div class="card"><b>1</b><p data-en="Choose a plan">ជ្រើសគម្រោង</p></div>
+<div class="card"><b>2</b><p data-en="Scan the KHQR and pay">Scan KHQR បង់ប្រាក់</p></div>
+<div class="card"><b>3</b><p data-en="Send the receipt on Telegram, then import your link">ផ្ញើវិក្កយបត្រតាម Telegram រួច import link</p></div>
+</div>
+<p data-en="Android: Anajak VPN or V2Box · iPhone: V2Box · Windows: Anajak VPN">Android៖ Anajak VPN ឬ V2Box · iPhone៖ V2Box · Windows៖ Anajak VPN</p>
+<h2 id="faq" data-en="Questions">សំណួរញឹកញាប់</h2>
+<details><summary data-en="Do I need internet?">ត្រូវការអ៊ីនធឺណិតទេ?</summary><p data-en="Yes, mobile data or Wi-Fi.">ត្រូវការ Data ឬ Wi-Fi។</p></details>
+<details><summary data-en="How fast is it?">ល្បឿនប៉ុន្មាន?</summary><p data-en="It depends on the server and your network.">អាស្រ័យលើ server និងបណ្តាញរបស់អ្នក។</p></details>
+<details><summary data-en="It will not connect">បើភ្ជាប់មិនបាន?</summary><p data-en="Send us a screenshot on Telegram.">ផ្ញើ screenshot មកតាម Telegram។</p></details>
+<h2 id="rules" data-en="Rules">ច្បាប់ប្រើប្រាស់</h2>
+<div class="card">
+<div data-en="• One link per buyer; do not share it">• link មួយសម្រាប់អ្នកទិញម្នាក់ កុំចែកបន្ត</div>
+<div data-en="• No hacking, spam or other illegal use">• ហាមប្រើសម្រាប់ hack, spam ឬរឿងខុសច្បាប់</div>
+<div data-en="• Keep your receipt until the service is active">• ទុកវិក្កយបត្ររហូតដល់សេវាដំណើរការ</div>
+</div>
+</main>
+<dialog id="box">
+<b id="step"></b><p id="what"></p>
+<div id="pay"><div id="qr"></div><button id="paid"></button></div>
+<div id="order" hidden><input id="who"><button id="send"></button></div>
+<p id="note" role="status"></p>
+<button class="plain" onclick="box.close()">✕</button>
+</dialog>
+<script>
+// ---- ប្តូរតរង់នេះ ----
+const DB = 'https://angkor-vpn1-default-rtdb.asia-southeast1.firebasedatabase.app/store/';
+let TELEGRAM = '';   // ឈ្មោះ Telegram គ្មាន @
+let QR = '';         // រូប KHQR (data: URI)
+let PLANS = [['១ ខែ','1 month',2], ['៣ ខែ','3 months',5], ['១ ឆ្នាំ','1 year',15]];
+// -----------------------
+const $ = id => document.getElementById(id);
+let en = false, plan;
+const L = (km, e) => en ? e : km;
+function plans() {
+  $('plans').replaceChildren(...PLANS.map(([km, e, usd]) => {
+    const d = document.createElement('div');
+    d.className = 'card';
+    d.innerHTML = `<b>${L(km, e)}</b><div class="price">$${usd}</div><button>${L('ទិញ', 'Buy')}</button>`;
+    d.querySelector('button').onclick = () => {
+      plan = `${L(km, e)} ($${usd})`;
+      $('what').textContent = plan;
+      $('pay').hidden = false; $('order').hidden = true; $('note').textContent = '';
+      $('step').textContent = L('ជំហាន 2/3 · បង់ប្រាក់', 'Step 2/3 · Pay');
+      $('paid').textContent = L('ខ្ញុំបានបង់ហើយ', 'I have paid');
+      $('box').showModal();
+    };
+    return d;
+  }));
+}
+$('paid').onclick = () => {
+  $('pay').hidden = true; $('order').hidden = false;
+  $('step').textContent = L('ជំហាន 3/3 · ផ្ញើការកុម្ម៉ង់', 'Step 3/3 · Send order');
+  $('who').placeholder = L('ឈ្មោះ Telegram ឬលេខទូរស័ព្ទ', 'Telegram name or phone');
+  $('send').textContent = L('ផ្ញើតាម Telegram', 'Send on Telegram');
+};
+$('send').onclick = async () => {
+  const who = $('who').value.trim();
+  if (!who) { $('note').textContent = L('សូមដាក់ឈ្មោះ ឬលេខ', 'Enter a name or number'); return; }
+  const text = `Anajak VPN\nPlan: ${plan}\nBuyer: ${who}`;
+  const save = () => fetch(DB + 'orders.json', {method:'POST', keepalive:true,
+    body: JSON.stringify({plan, buyer: who, status:'new', time:{'.sv':'timestamp'}})})
+    .then(r => { if (!r.ok) throw 0; $('note').textContent = L('បានទទួលការកុម្ម៉ង់', 'Order received'); })
+    .catch(() => $('note').textContent = L('រក្សាទុកការកុម្ម៉ង់មិនបាន សូមផ្ញើតាម Telegram', 'Could not save the order, send it on Telegram'));
+  save();
+  if (TELEGRAM) { window.open(`https://t.me/${TELEGRAM}?text=${encodeURIComponent(text)}`, '_blank'); return; }
+};
+function showQR() {
+  if (QR) { const i = new Image(); i.src = QR; i.alt = 'KHQR'; $('qr').replaceChildren(i); }
+  else $('qr').textContent = 'KHQR';
+}
+// settings saved from the admin panel
+fetch(DB + 'settings.json').then(r => r.json()).then(c => {
+  if (!c) return;
+  TELEGRAM = c.telegram || ''; QR = c.qr || ''; PLANS = c.plans || PLANS; showQR(); plans();
+}).catch(() => {});
+showQR();
+$('lang').onclick = () => {
+  en = !en;
+  document.querySelectorAll('[data-en]').forEach(x => { x.dataset.km ??= x.textContent; x.textContent = en ? x.dataset.en : x.dataset.km; });
+  $('lang').textContent = en ? 'ខ្មែរ' : 'EN';
+  document.documentElement.lang = en ? 'en' : 'km';
+  plans();
+};
+plans();
+// terminal demo
+const LINES = ['$ anajak connect --tls  (demo)', '[ .. ] VLESS · TLS', '[ .. ] Phnom Penh → Singapore', '[ ████████████ ] 100%', '[ OK ] CONNECTED'];
+let n = 0;
+(function type() {
+  $('term').textContent = LINES.slice(0, n % (LINES.length + 3)).join('\n') + ' ▌';
+  n++; setTimeout(type, 700);
+})();
+</script>
+</body></html>

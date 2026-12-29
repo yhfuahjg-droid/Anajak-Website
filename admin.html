@@ -1,0 +1,58 @@
+<!doctype html><html lang="km"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Anajak Admin</title>
+<style>:root{color-scheme:light dark}body{font:16px/1.7 sans-serif;max-width:600px;margin:auto;padding:16px}
+input,button{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin:4px 0;border-radius:10px;border:1px solid #8887}
+button{background:#0b7f86;color:#fff;border:0}.card{border:1px solid #8887;border-radius:12px;padding:12px;margin:8px 0}.row{display:flex;gap:6px}</style></head><body>
+<h2>🛡️ Anajak Admin</h2>
+<div id="login"><input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password"><button id="go">ចូល</button></div>
+<div id="panel" hidden>
+<h3>ការកុម្ម៉ង់</h3><button id="reload">Refresh</button><div id="orders"></div>
+<h3>ការកំណត់</h3><input id="tg" placeholder="Telegram (គ្មាន @)"><div id="plans"></div>
+<label>រូប KHQR<input id="file" type="file" accept="image/*"></label><img id="preview" alt="KHQR" style="max-width:180px">
+<button id="save">រក្សាទុក</button></div>
+<p id="msg" role="status"></p>
+<script>
+const DB = 'https://angkor-vpn1-default-rtdb.asia-southeast1.firebasedatabase.app/store/', $ = id => document.getElementById(id);
+let token, qr = '';
+const say = t => $('msg').textContent = t;
+async function api(path, method = 'GET', body) {
+  const r = await fetch(DB + path + '.json?auth=' + token, {method, body: body && JSON.stringify(body)});
+  if (!r.ok) throw new Error('HTTP ' + r.status + ' (ពិនិត្យ Rules ឬ login ម្តងទៀត)');
+  return r.json();
+}
+const run = f => async () => { try { await f(); } catch (e) { say(e.message); } };
+function el(tag, text, click) { const x = document.createElement(tag); x.textContent = text; if (click) x.onclick = run(click); return x; }
+async function orders() {
+  const all = Object.entries(await api('orders') || {}).sort((a, b) => b[1].time - a[1].time);
+  $('orders').replaceChildren(...all.map(([id, o]) => {
+    const d = el('div', ''); d.className = 'card';
+    const row = el('div', ''); row.className = 'row';
+    row.append(el('button', o.status === 'paid' ? '✓ បានបង់' : 'សម្គាល់ថាបានបង់', async () => { await api('orders/' + id, 'PATCH', {status: o.status === 'paid' ? 'new' : 'paid'}); await orders(); }),
+      el('button', 'លុប', async () => { if (confirm('លុប?')) { await api('orders/' + id, 'DELETE'); await orders(); } }));
+    d.append(el('b', o.plan), el('div', o.buyer), el('small', new Date(o.time).toLocaleString()), row);
+    return d;
+  }));
+  if (!all.length) $('orders').textContent = 'មិនទាន់មានការកុម្ម៉ង់';
+}
+$('go').onclick = run(async () => {
+  const r = await (await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=AIzaSyCVb4nCM5TlTQc2EDYTTliHhfjz_tt9LuM',
+    {method: 'POST', body: JSON.stringify({email: $('email').value, password: $('pass').value, returnSecureToken: true})})).json();
+  if (!r.idToken) throw new Error('Email ឬ password មិនត្រឹមត្រូវ');
+  token = r.idToken; $('login').hidden = true; $('panel').hidden = false; say('');
+  const c = await api('settings') || {};
+  $('tg').value = c.telegram || ''; qr = c.qr || ''; $('preview').src = qr;
+  (c.plans || [['១ ខែ','1 month',2], ['៣ ខែ','3 months',5], ['១ ឆ្នាំ','1 year',15]]).forEach(p => {
+    const row = el('div', ''); row.className = 'row';
+    p.forEach(v => { const i = document.createElement('input'); i.value = v; row.append(i); });
+    $('plans').append(row);
+  });
+  await orders();
+});
+$('reload').onclick = run(orders);
+$('file').onchange = () => { const f = new FileReader(); f.onload = () => $('preview').src = qr = f.result; f.readAsDataURL($('file').files[0]); };
+$('save').onclick = run(async () => {
+  const plans = [...$('plans').children].map(r => { const [a, b, c] = [...r.children].map(i => i.value); return [a, b, Number(c)]; });
+  await api('settings', 'PUT', {telegram: $('tg').value.trim().replace('@', ''), qr, plans});
+  say('បានរក្សាទុក ✓');
+});
+</script></body></html>
